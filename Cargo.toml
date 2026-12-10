@@ -1,0 +1,8 @@
+[package]
+name = "kets-snapshot"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency verifier for the Kets zero-plaintext hashed-shard Merkle snapshot"
+
+[dependencies]
