@@ -4,7 +4,7 @@ pragma solidity 0.8.26;
 import {SnapshotVerifier} from "../src/SnapshotVerifier.sol";
 
 contract SnapshotVerifierTest {
-    bytes32 internal constant ROOT = 0xc9cffb28aef62725cf403bf7c25c70c1f2590d8fb0a7035e869b3dd1ca454fab;
+    bytes32 internal constant ROOT = 0xde0234f242d3db1a6de26efe1e04c99768ecff63017a7342b3d1dc8288d6dbc0;
     address internal constant SAMPLE_ADDR = 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045;
     bytes32 internal constant SAMPLE_LEAF = 0x30c8ebbcbfcb2da909bf692f885e9800a2afbb2049b990b9162b0d267c83163d;
     uint8 internal constant SAMPLE_TIER = 1;
@@ -29,18 +29,18 @@ contract SnapshotVerifierTest {
         p[7] = 0x04a3e3574e84d0c7b1614bd6cd7d0a4f950eab844a16e4cb6073cfca923fb4e4;
         p[8] = 0xbe74f8e92ca506576acb92fce56ee31ea7af5bb07214ddc511018a2336556816;
         p[9] = 0x17bea5e8e79113cdf490abf18d91bafced5676e3e289861bfcb2191e2d90ab3d;
-        p[10] = 0x20b48356f9aae70eaab3a2e61b2f4d290e6bb0fe49b3a72714bb9b03ae3640c6;
+        p[10] = 0x8058603c0d0271b3a2c20ef3e3d186fb5bc38043be011c23fab4d2cb1e9e9240;
         p[11] = 0x96990dbc3e67971e2d30cdbc67a3cd59049f5d1461e88550282b759f035f2ad1;
-        p[12] = 0x2fafe9c6b8bb9222525643ed1c7d9347c52860a663f619ab0f64fc8ea990e594;
-        p[13] = 0xa47b446dea5f7230623336136eefb477ecfda431d778333992aa8979dadd88db;
-        p[14] = 0x5a72d5726ea1caec36ed8c9c664d24d8a31249cd17c6b04292cd0d72ec780062;
-        p[15] = 0x8ca5fc1a5e1dc2deea6eb3ba184ea753852a1643049589dfa3223d26217b7030;
-        p[16] = 0xc4f5b739fb640613eaff524ecfc9e6891dc62b3d77d9bb8e3edbc28b447b1d53;
-        p[17] = 0xcdfc5c1434b01762c802b0eb711249f105e4398a9fe03b391bd61e6c49cf6186;
-        p[18] = 0xa0baebd5638d0f9c01e8dc1ffb2d32868f3896a993886f771c695af5446b34b8;
-        p[19] = 0xc13d72368f14acf0236a6fb7004dfc61396533a5c9d3d9756ca4e67be5ca183b;
-        p[20] = 0x2fa79c926ea08472e102a861185baa92a86f21c56df7b616498c2774838e260a;
-        p[21] = 0xf8e4e16e8835a623cdf2e50a2ffb2ff9503e86a19b797624a15a04768b5f8a69;
+        p[12] = 0x5c5fc3a976a7cc245761fca5d605d5aa21a422a200577cd12e5d7dde6b262cbb;
+        p[13] = 0x20b8504a321e9dedca7f020d9586fd12d2f04f7ff8e9c3f079eb15268ae19a07;
+        p[14] = 0x83220a73a2236b9cf14baa36111e4870831638297b9ed584bd6ccb2eb474ff70;
+        p[15] = 0x469b6c2a2063f4fc8c0d7fbe6d9efeb2d40f72af90477b940c9aa2d89b1aa14a;
+        p[16] = 0x726a9152a4ecb953ba2e9d506a48740601f5a29b00be51ead48c9f9317926f9b;
+        p[17] = 0x862aa09f1c0ff22ddd6cec21c639b906547cf813783ac332c8cd56ffe4af544a;
+        p[18] = 0xfbb3f75e5c333e4b619a7ef8e028d96b01b894df5160b8d215471c752a17d211;
+        p[19] = 0x5ce4f2ea6c8faa91c74afde7d78983995ef82e256d4778cb67612b96a22a19dd;
+        p[20] = 0xa0c9fdade89d6b453a6b91bd4f12dac55bb6b38484ad8a0fd0e17ba633023428;
+        p[21] = 0x240e2768b9e549e95dcd34c1f5f21becc78c87ad4f5645793e981ee3f7b8a679;
     }
 
     function testSampleLeafAndProofValid() public view {

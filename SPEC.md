@@ -9,42 +9,44 @@ This document specifies the frozen Ethereum mainnet eligibility snapshot at bloc
 | Chain | Ethereum Mainnet (`chainId = 1`) |
 | Snapshot block | `26,594,305` |
 | 18-month active exposed EOAs (network context) | `123,315,684` (`27,327,264.73 ETH`) |
-| Eligibility criteria | `lifetime_txs >= 3`, `balance >= 0.01 ETH` (`10,000,000 Gwei`), active within 18 months |
-| Eligible addresses | `2,973,247` (`0` duplicates) |
+| Eligibility criteria | `3 <= lifetime_txs < 50,000`, `balance >= 0.01 ETH` (`10,000,000 Gwei`), active within 18 months, zero contracts, public CEX/custody/miner/MEV labels excluded |
+| Excluded non-user addresses | `1,523` (`0` contracts in `crypto_ethereum.contracts`; public CEX/institutional/bot labels + `lifetime_txs >= 50,000`) |
+| Eligible addresses | `2,971,724` (`0` duplicates) |
 | Lookup domain salt | `kets:lookup:v1` (14 ASCII bytes) |
 | Shard count | `4,096` (`000.bin` through `fff.bin`) |
-| Shard size | `190,353,344` B total (`46,472` B avg, `52,944` B max, `637..827` entries/shard) |
+| Shard size | `190,255,872` B total (`46,449` B avg, `52,880` B max, `637..826` entries/shard) |
 | Top tree size | `262,160` B (`top-tree.bin`) |
-| Eligibility root | `0xc9cffb28aef62725cf403bf7c25c70c1f2590d8fb0a7035e869b3dd1ca454fab` |
+| Eligibility root | `0xde0234f242d3db1a6de26efe1e04c99768ecff63017a7342b3d1dc8288d6dbc0` |
+| Deterministic IPFS CIDv1 | `bafybeig5eusd565nptlzzcarakk3cyt5oxsmq7nakc7pzn357uh56f37xa` |
 
 ## 2. Exposure Tiers and Macro Distribution
 
-Exposure tiers partition the `2,973,247` eligible addresses by `lifetime_txs`:
+Exposure tiers partition the `2,971,724` eligible addresses by `lifetime_txs`:
 
 | Tier | Code | Rule | Count | Share |
 | :--- | :---: | :--- | ---: | ---: |
-| `low` | `1` | `3 <= lifetime_txs <= 9` | `1,230,346` | `41.38%` |
-| `mid` | `2` | `10 <= lifetime_txs <= 99` | `1,325,455` | `44.58%` |
-| `deep` | `3` | `lifetime_txs >= 100` | `417,446` | `14.04%` |
+| `low` | `1` | `3 <= lifetime_txs <= 9` | `1,230,345` | `41.40%` |
+| `mid` | `2` | `10 <= lifetime_txs <= 99` | `1,325,446` | `44.60%` |
+| `deep` | `3` | `100 <= lifetime_txs < 50,000` | `415,933` | `14.00%` |
 
-Aggregate `lifetime_txs` thresholds across all `2,973,247` eligible addresses:
+Aggregate `lifetime_txs` thresholds across all `2,971,724` eligible addresses:
 
 | Threshold | Count | Share (Top %) | Strictly Below |
 | :--- | ---: | ---: | ---: |
-| `>= 3` | `2,973,247` | `100.00%` | `0.00%` |
-| `>= 5` | `2,385,492` | `80.23%` | `19.77%` |
-| `>= 10` | `1,742,901` | `58.62%` | `41.38%` |
-| `>= 20` | `1,209,468` | `40.68%` | `59.32%` |
-| `>= 50` | `685,247` | `23.05%` | `76.95%` |
-| `>= 100` | `417,446` | `14.04%` | `85.96%` |
-| `>= 200` | `241,479` | `8.12%` | `91.88%` |
-| `>= 500` | `103,991` | `3.50%` | `96.50%` |
-| `>= 1,000` | `50,628` | `1.70%` | `98.30%` |
-| `>= 2,000` | `23,793` | `0.80%` | `99.20%` |
-| `>= 5,000` | `8,956` | `0.30%` | `99.70%` |
-| `>= 10,000` | `4,837` | `0.16%` | `99.84%` |
+| `>= 3` | `2,971,724` | `100.00%` | `0.00%` |
+| `>= 5` | `2,383,970` | `80.22%` | `19.78%` |
+| `>= 10` | `1,741,379` | `58.60%` | `41.40%` |
+| `>= 20` | `1,207,946` | `40.65%` | `59.35%` |
+| `>= 50` | `683,731` | `23.01%` | `76.99%` |
+| `>= 100` | `415,933` | `14.00%` | `86.00%` |
+| `>= 200` | `239,970` | `8.08%` | `91.92%` |
+| `>= 500` | `102,495` | `3.45%` | `96.55%` |
+| `>= 1,000` | `49,140` | `1.65%` | `98.35%` |
+| `>= 2,000` | `22,315` | `0.75%` | `99.25%` |
+| `>= 5,000` | `7,494` | `0.25%` | `99.75%` |
+| `>= 10,000` | `3,389` | `0.11%` | `99.89%` |
 
-Exact `lifetime_txs` quantiles: `P25 = 5`, `P50 = 13`, `P75 = 44`, `P90 = 155`, `P95 = 346`, `P99 = 1,636`, `P99.9 = 18,728`.
+Exact `lifetime_txs` quantiles: `P25 = 5`, `P50 = 13`, `P75 = 44`, `P90 = 154`, `P95 = 342`, `P99 = 1,563`, `P99.9 = 11,277`.
 
 ## 3. Hash Primitive and Lookup Key
 
@@ -149,7 +151,7 @@ Tree layout starting at byte offset `48`:
 1. Compute `lookupKey`, `shardId`, and `key16` from `addr20`.
 2. Fetch `shards/{shardId:03x}.bin` and binary search the record table for `key16`. If absent, the address is not in the snapshot.
 3. Read `(leafIndex, tier, exposureData, boxDNA)` and recompute `leaf = computeLeaf(addr20, tier, exposureData, boxDNA)`. Confirm `leaf == leaves[leafIndex]`.
-4. Build `shardProof` from the `count` leaves: at each level, pair `(2i, 2i+1)` via `hashPair`; if level length is odd, promote the final unpaired node unchanged without appending a sibling. For `637..827` entries this yields up to 10 siblings and `shardRoot`. Confirm `shardRoot == topNodes[shardId]`.
+4. Build `shardProof` from the `count` leaves: at each level, pair `(2i, 2i+1)` via `hashPair`; if level length is odd, promote the final unpaired node unchanged without appending a sibling. For `637..826` entries this yields up to 10 siblings and `shardRoot`. Confirm `shardRoot == topNodes[shardId]`.
 5. Build `topProof` (fixed 12 siblings) from `top-tree.bin` by walking `idx = shardId`, recording sibling `idx ^ 1` at each level from `4096` down to `2`.
 6. Concatenate `proof = shardProof || topProof` (22 levels for interior leaves; 21 if an unpaired tail promotion occurred).
 7. Fold `h = leaf; for sib in proof { h = hashPair(h, sib); }` and check `h == eligibilityRoot`.

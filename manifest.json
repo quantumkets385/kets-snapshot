@@ -3,58 +3,63 @@
   "format": "zero-plaintext-hashed-shards",
   "snapshot_block": 26594305,
   "salt": "kets:lookup:v1",
-  "eligibility_root": "0xc9cffb28aef62725cf403bf7c25c70c1f2590d8fb0a7035e869b3dd1ca454fab",
+  "eligibility_root": "0xde0234f242d3db1a6de26efe1e04c99768ecff63017a7342b3d1dc8288d6dbc0",
   "network_context": {
     "active_exposed_eoa_18m": 123315684,
     "active_exposed_eth_18m": 27327264.73,
-    "rows_read": 3989129
+    "contracts_excluded": 0,
+    "non_user_excluded": 1523,
+    "rows_read": 3987569
   },
   "filters": {
     "min_nonce": 3,
+    "max_nonce_excl": 50000,
     "min_bal_gwei": 10000000,
     "min_block": 0,
-    "active_window_months": 18
+    "active_window_months": 18,
+    "exclude_contracts": true,
+    "exclude_public_cex_and_bot_labels": true
   },
-  "address_count": 2973247,
+  "address_count": 2971724,
   "duplicates_removed": 0,
   "exposure_tiers": {
-    "low": 1230346,
-    "mid": 1325455,
-    "deep": 417446
+    "low": 1230345,
+    "mid": 1325446,
+    "deep": 415933
   },
   "lifetime_txs_distribution": [
-    { "min_txs": 3, "count": 2973247, "top_pct": 100.00, "below_pct": 0.00 },
-    { "min_txs": 5, "count": 2385492, "top_pct": 80.23, "below_pct": 19.77 },
-    { "min_txs": 10, "count": 1742901, "top_pct": 58.62, "below_pct": 41.38 },
-    { "min_txs": 20, "count": 1209468, "top_pct": 40.68, "below_pct": 59.32 },
-    { "min_txs": 50, "count": 685247, "top_pct": 23.05, "below_pct": 76.95 },
-    { "min_txs": 100, "count": 417446, "top_pct": 14.04, "below_pct": 85.96 },
-    { "min_txs": 200, "count": 241479, "top_pct": 8.12, "below_pct": 91.88 },
-    { "min_txs": 500, "count": 103991, "top_pct": 3.50, "below_pct": 96.50 },
-    { "min_txs": 1000, "count": 50628, "top_pct": 1.70, "below_pct": 98.30 },
-    { "min_txs": 2000, "count": 23793, "top_pct": 0.80, "below_pct": 99.20 },
-    { "min_txs": 5000, "count": 8956, "top_pct": 0.30, "below_pct": 99.70 },
-    { "min_txs": 10000, "count": 4837, "top_pct": 0.16, "below_pct": 99.84 }
+    { "min_txs": 3, "count": 2971724, "top_pct": 100.00, "below_pct": 0.00 },
+    { "min_txs": 5, "count": 2383970, "top_pct": 80.22, "below_pct": 19.78 },
+    { "min_txs": 10, "count": 1741379, "top_pct": 58.60, "below_pct": 41.40 },
+    { "min_txs": 20, "count": 1207946, "top_pct": 40.65, "below_pct": 59.35 },
+    { "min_txs": 50, "count": 683731, "top_pct": 23.01, "below_pct": 76.99 },
+    { "min_txs": 100, "count": 415933, "top_pct": 14.00, "below_pct": 86.00 },
+    { "min_txs": 200, "count": 239970, "top_pct": 8.08, "below_pct": 91.92 },
+    { "min_txs": 500, "count": 102495, "top_pct": 3.45, "below_pct": 96.55 },
+    { "min_txs": 1000, "count": 49140, "top_pct": 1.65, "below_pct": 98.35 },
+    { "min_txs": 2000, "count": 22315, "top_pct": 0.75, "below_pct": 99.25 },
+    { "min_txs": 5000, "count": 7494, "top_pct": 0.25, "below_pct": 99.75 },
+    { "min_txs": 10000, "count": 3389, "top_pct": 0.11, "below_pct": 99.89 }
   ],
   "percentiles": {
     "p25": 5,
     "p50": 13,
     "p75": 44,
-    "p90": 155,
-    "p95": 346,
-    "p99": 1636,
-    "p99_9": 18728
+    "p90": 154,
+    "p95": 342,
+    "p99": 1563,
+    "p99_9": 11277
   },
   "shard_count": 4096,
   "min_shard_entries": 637,
-  "max_shard_entries": 827,
-  "total_shard_bytes": 190353344,
-  "avg_shard_bytes": 46472,
-  "max_shard_bytes": 52944,
+  "max_shard_entries": 826,
+  "total_shard_bytes": 190255872,
+  "avg_shard_bytes": 46449,
+  "max_shard_bytes": 52880,
   "top_tree_bytes": 262160,
-  "build_seconds": 5.133,
+  "build_seconds": 5.125,
   "mirrors": {
     "r2_base_url": null,
-    "ipfs_cid_v1": null
+    "ipfs_cid_v1": "bafybeig5eusd565nptlzzcarakk3cyt5oxsmq7nakc7pzn357uh56f37xa"
   }
 }
